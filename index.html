@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DefyMe – La vie est un combat, accepte-le</title>
+<meta name="description" content="Glisse le gant, frappe le sac, puis tranche ton premier duel. DefyMe : l'arène des duels de photos et vidéos. La vie est un combat, accepte-le.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DefyMe">
+<meta property="og:url" content="https://defyme.app/">
+<meta property="og:title" content="DefyMe – Monte sur le ring">
+<meta property="og:description" content="Frappe le sac, bats le score de ton pote, puis tranche ton premier duel. La vie est un combat, accepte-le.">
+<meta property="og:image" content="https://defyme.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* VOICE: brut, silencieux, salle de boxe la nuit
    IDEA: l'accueil est la salle d'entraînement avant l'arène
@@ -261,7 +271,7 @@ function punch(cx,cy){
 }
 /* Défi partagé : le lien porte le score à battre dans le hash (#defi-812).
    Sur le vrai site, remplacer SHARE_URL par l'adresse du site. */
-const SHARE_URL='https://defyme.app/';
+const SHARE_URL=/(^|\.)defyme\.app$/.test(location.hostname)?'https://defyme.app/':'https://claude.ai/artifact/RcNKTk1TXmb3hZNjQj1Wxo';
 let target=0;
 function readChallenge(){
   const m=/^#defi-(\d{1,3})$/.exec(location.hash);const v=m?+m[1]:0;
