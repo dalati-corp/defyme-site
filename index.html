@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DefyMe – Sac de frappe</title>
+<meta name="claude:search" content="Prototype jouable de page d'accueil : une salle de boxe plongée dans le noir, un sac de frappe en cuir noir suspendu dans un faisceau de lumière. On glisse un gant rouge vers le sac pour le frapper ; un tableau à LED rouges affiche la puissance du coup. Après trois coups, la porte de l'arène s'ouvre, on vote ensuite au gant dans un premier duel sur le ring, puis on télécharge l'app ou on défie un ami de battre son score avec un lien.">
+<style>
+/* VOICE: brut, silencieux, salle de boxe la nuit
+   IDEA: l'accueil est la salle d'entraînement avant l'arène
+   PICTURE: sac en cuir noir sous un faisceau, tableau LED de gymnase
+   COLOUR and TYPE: noir, rouge LED, crème ; Georgia italique, Scratched Letters
+   LAYOUT: scène fixe mise à l'échelle, version portrait pour téléphone */
+@font-face{font-family:Scratched;src:url(ScratchedLetters.ttf) format("truetype")}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#f8f3ef}
+#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:relative;flex:none;transform-origin:center center}
+#scene{position:absolute}
+#board{position:absolute;transform-origin:0 0}
+#glove{position:absolute;width:92px;height:107px;padding:34px;margin:-34px;box-sizing:content-box;cursor:grab;filter:drop-shadow(0 0 14px #e01a3366);touch-action:none;will-change:transform}
+#glove.drag{cursor:grabbing;filter:drop-shadow(0 0 22px #e01a33aa)}
+#glove.back{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.quote{position:absolute;margin:0;font:italic 24px/1.45 Georgia,serif;color:#cfc2be}
+.hint{position:absolute;left:0;right:0;margin:0;text-align:center;font-size:12px;letter-spacing:3px;color:#8a7f7b;transition:opacity .3s}
+nav{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:28px;font-size:12px;letter-spacing:1px;flex-wrap:wrap}
+nav a{color:#8a7f7b;text-decoration:none;padding:12px 0}nav a:hover,nav a:focus-visible{color:#f8f3ef}
+#flash{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid #ff4a58;opacity:0;pointer-events:none}
+#flash.on{animation:fl .45s ease-out}
+@keyframes fl{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+#ready{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#000000e6;opacity:0;pointer-events:none;transition:opacity .8s;text-align:center;padding:24px}
+#ready.on{opacity:1;pointer-events:auto}
+#ready h1{margin:0;font:400 clamp(44px,8vw,100px)/1 Scratched,Impact,sans-serif;letter-spacing:2px}
+#ready p{margin:0;font:italic 20px Georgia,serif;color:#cfc2be}
+#ready .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+#ready a{min-width:210px;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font-weight:700;font-size:14px;letter-spacing:3px;text-decoration:none}
+.p{background:#e01a33;color:#fff;border:0}
+#ready button.p{min-width:210px;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font:700 14px Arial;letter-spacing:3px;cursor:pointer}.s{border:1px solid #f8f3ef9c;color:#f8f3ef}
+#again{background:none;border:0;color:#8a7f7b;font:13px Arial;cursor:pointer;padding:12px;text-decoration:underline}
+#bag{transform-box:view-box}
+/* Le ring : deuxième temps, un duel au gant */
+#ring{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,22px);padding:16px;background:radial-gradient(ellipse 60% 70% at 50% 45%,#2a1513 0%,#0b0606 55%,#000 100%);opacity:0;pointer-events:none;transition:opacity .9s;touch-action:none;user-select:none;-webkit-user-select:none;text-align:center}
+#ring.on{opacity:1;pointer-events:auto}
+#ring h2{margin:0;font:400 clamp(34px,6vw,64px)/1 Scratched,Impact,sans-serif;letter-spacing:2px}
+#ring .sub{margin:0;font-size:12px;letter-spacing:3px;color:#8a7f7b}
+.cards{display:flex;gap:clamp(12px,3vw,40px);align-items:center;justify-content:center}
+.card{position:relative;width:min(42vw,28vh,260px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:2px solid;background:#120c0b;transition:transform .35s,opacity .6s,filter .6s,box-shadow .6s}
+.card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.card.a{border-color:#e01a33;box-shadow:0 0 28px #e01a3333}.card.b{border-color:#f8f3ef;box-shadow:0 0 28px #f8f3ef22}
+.card .tag{position:absolute;left:8px;bottom:8px;padding:4px 10px;border-radius:999px;background:#000a;border:1px solid #fff3;font-size:11px;font-weight:700;letter-spacing:1px}
+.card.near{transform:scale(1.03)}
+.card.ko{animation:ko .5s ease-out forwards}
+@keyframes ko{0%{transform:translateX(0) rotate(0)}20%{transform:translateX(var(--dx)) rotate(var(--rz))}100%{transform:translateX(calc(var(--dx)*2.2)) rotate(calc(var(--rz)*2.5)) scale(.88);opacity:.25;filter:grayscale(1)}}
+.card.win{box-shadow:0 0 0 2px #ff4a58,0 0 60px #e01a3399;transform:scale(1.05)}
+.card .stamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 clamp(38px,7vw,72px)/1 Scratched,Impact,sans-serif;color:#ff4a58;transform:rotate(-14deg);opacity:0;transition:opacity .2s}
+.card.ko .stamp{opacity:1}
+#rglove{position:relative;width:78px;height:91px;padding:30px;margin:-30px;box-sizing:content-box;cursor:grab;filter:drop-shadow(0 0 14px #e01a3399);touch-action:none;will-change:transform;z-index:2}
+#rglove.back{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#rhint{margin:0;font-size:12px;letter-spacing:3px;color:#8a7f7b}
+#skip{position:absolute;top:14px;right:18px;background:none;border:0;color:#8a7f7b;font:12px Arial;letter-spacing:2px;cursor:pointer;padding:12px}
+#ring .motto{position:absolute;top:18px;left:22px;margin:0;font:italic 15px Georgia,serif;color:#8a7f7b}
+#verdict2{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#000000f6;opacity:0;pointer-events:none;transition:opacity .8s;text-align:center}
+@media (max-width:600px){#ring .motto{display:none}}
+#verdict2.on{opacity:1;pointer-events:auto}
+#verdict2 h2{margin:0;font:400 clamp(40px,7vw,88px)/1 Scratched,Impact,sans-serif;letter-spacing:2px}
+#verdict2 p{margin:0;max-width:560px;font-size:18px;line-height:1.55;color:#cbbdb8}
+#verdict2 .q{font:italic 20px Georgia,serif;color:#cfc2be}
+#verdict2 a.p,#verdict2 button.s{min-width:230px;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font:700 14px Arial;letter-spacing:3px;text-decoration:none;cursor:pointer}
+#verdict2 button.s{background:none;border:1px solid #f8f3ef9c;color:#f8f3ef}
+#verdict2 .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+#verdict2 .small{background:none;border:0;color:#8a7f7b;font:13px Arial;text-decoration:underline;cursor:pointer;padding:12px}
+@media (prefers-reduced-motion:reduce){.card.ko{animation:none;opacity:.25;filter:grayscale(1)}}
+
+#chal{position:absolute;left:0;right:0;margin:0;text-align:center;font:700 15px Arial,sans-serif;letter-spacing:3px;color:#ff4a58;display:none}
+#chal.on{display:block}
+#share-out{display:none;width:min(420px,90vw);min-height:44px;padding:0 12px;background:#120c0b;border:1px solid #3a2523;border-radius:4px;color:#f8f3ef;font:14px Arial}
+#share-out.on{display:block}
+#ready a.dl{min-width:0;min-height:0;padding:12px;letter-spacing:0;font:13px Arial;color:#8a7f7b;text-decoration:underline}
+#ready button.s{min-width:210px;min-height:52px;padding:0 22px;border-radius:4px;font:700 14px Arial;letter-spacing:3px;background:none;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+<svg id="scene" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-label="Un sac de frappe en cuir rouge brillant suspendu dans un faisceau de lumière, le gant DefyMe posé dessous" style="position: absolute; inset: 0">
+<defs>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2e6" stop-opacity=".30"></stop><stop offset=".6" stop-color="#fff2e6" stop-opacity=".06"></stop><stop offset="1" stop-color="#fff4ee" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1ea" stop-opacity=".16"></stop><stop offset="1" stop-color="#fff1ea" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="leather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a0a0e"></stop><stop offset=".05" stop-color="#0a0a0a"></stop><stop offset=".22" stop-color="#151515"></stop><stop offset=".36" stop-color="#3b3b3b"></stop><stop offset=".43" stop-color="#9a9696"></stop><stop offset=".46" stop-color="#d8d3d1"></stop><stop offset=".5" stop-color="#4a4848"></stop><stop offset=".7" stop-color="#141414"></stop><stop offset=".93" stop-color="#070707"></stop><stop offset="1" stop-color="#5a0d14"></stop></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"></stop><stop offset=".25" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".75"></stop></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#020202"></stop><stop offset=".42" stop-color="#1e1e1e"></stop><stop offset=".46" stop-color="#5a5757"></stop><stop offset=".6" stop-color="#0c0c0c"></stop><stop offset="1" stop-color="#020202"></stop></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2a2a"></stop><stop offset=".45" stop-color="#d9d4cf"></stop><stop offset="1" stop-color="#3a3a3a"></stop></linearGradient>
+<linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"></stop><stop offset=".25" stop-color="#fff" stop-opacity=".55"></stop><stop offset=".7" stop-color="#fff" stop-opacity=".18"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"></feGaussianBlur></filter>
+<filter id="blur4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"></feTurbulence><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0" result="a"></feColorMatrix><feComposite in="a" in2="SourceGraphic" operator="in" result="g"></feComposite><feBlend in="SourceGraphic" in2="g" mode="multiply"></feBlend></filter>
+<clipPath id="body"><path d="M610 214 H830 Q850 214 850 240 V560 Q850 650 720 652 Q590 650 590 560 V240 Q590 214 610 214 Z"></path></clipPath>
+</defs>
+<polygon points="670,0 770,0 960,900 480,900" fill="url(#beam)" filter="url(#soft)"></polygon>
+<polygon points="690,0 750,0 860,800 580,800" fill="url(#beam)" filter="url(#soft)" opacity=".7"></polygon>
+<ellipse cx="720" cy="700" rx="220" ry="34" fill="url(#pool)"></ellipse>
+
+<g id="bag" transform="translate(720 0) scale(.78) translate(-720 0)"><rect x="709" y="-21" width="22" height="20" rx="10" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="714" y="-36" width="12" height="20" rx="6" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="709" y="-51" width="22" height="20" rx="10" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="714" y="-66" width="12" height="20" rx="6" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="709" y="-81" width="22" height="20" rx="10" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="714" y="-96" width="12" height="20" rx="6" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="709" y="-6" width="22" height="20" rx="10" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="714" y="9" width="12" height="20" rx="6" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="709" y="24" width="22" height="20" rx="10" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="714" y="39" width="12" height="20" rx="6" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="709" y="54" width="22" height="20" rx="10" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="714" y="69" width="12" height="20" rx="6" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="709" y="84" width="22" height="20" rx="10" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="714" y="99" width="12" height="20" rx="6" fill="none" stroke="url(#steel)" stroke-width="4"></rect><rect x="709" y="114" width="22" height="20" rx="10" fill="none" stroke="url(#steel)" stroke-width="4"></rect>
+<circle cx="720" cy="140" r="11" fill="none" stroke="url(#steel)" stroke-width="5"></circle>
+<g stroke="#1a0a0b" stroke-width="5" stroke-linecap="round"><line x1="720" y1="150" x2="618" y2="196"></line><line x1="720" y1="150" x2="822" y2="196"></line><line x1="720" y1="150" x2="680" y2="196"></line><line x1="720" y1="150" x2="760" y2="196"></line></g>
+<rect x="594" y="190" width="252" height="34" rx="12" fill="url(#band)"></rect>
+<g fill="url(#steel)"><circle cx="618" cy="200" r="4"></circle><circle cx="680" cy="198" r="4"></circle><circle cx="760" cy="198" r="4"></circle><circle cx="822" cy="200" r="4"></circle></g>
+<g filter="url(#grain)">
+<path d="M610 214 H830 Q850 214 850 240 V560 Q850 650 720 652 Q590 650 590 560 V240 Q590 214 610 214 Z" fill="url(#leather)"></path>
+</g>
+<g clip-path="url(#body)">
+<rect x="580" y="214" width="280" height="440" fill="url(#shade)"></rect>
+<rect x="580" y="300" width="280" height="20" fill="url(#band)"></rect>
+<rect x="580" y="540" width="280" height="20" fill="url(#band)"></rect>
+<g stroke="#e01a33" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="6 5"><line x1="580" y1="303" x2="860" y2="303"></line><line x1="580" y1="317" x2="860" y2="317"></line><line x1="580" y1="543" x2="860" y2="543"></line><line x1="580" y1="557" x2="860" y2="557"></line></g>
+<text x="720" y="458" text-anchor="middle" font-family="Scratched, Impact, sans-serif" font-size="72" letter-spacing="2" fill="#000" fill-opacity=".7">DEFYME</text>
+<text x="720" y="455" text-anchor="middle" font-family="Scratched, Impact, sans-serif" font-size="72" letter-spacing="2" fill="#f3ecea" fill-opacity=".82">DEFYME</text>
+<rect x="696" y="230" width="9" height="390" rx="4" fill="url(#spec)" filter="url(#blur4)"></rect>
+<rect x="707" y="250" width="3" height="340" rx="2" fill="url(#spec)"></rect>
+</g>
+<path d="M610 214 H830 Q850 214 850 240 V560 Q850 650 720 652 Q590 650 590 560 V240 Q590 214 610 214 Z" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="2"></path>
+</g>
+</svg>
+<svg id="board" width="420" height="270" viewBox="0 0 420 270" role="img" aria-label="Tableau des scores"></svg>
+<p class="quote" id="quote">«&nbsp;La vie est un combat,<br>accepte-le.&nbsp;»</p>
+<div id="flash"></div>
+<img id="glove" src="glove.png" alt="Gant DefyMe : glisse-le vers le sac pour frapper" draggable="false">
+<p id="chal"></p>
+<p class="hint" id="hint">GLISSE LE GANT VERS LE SAC POUR FRAPPER</p>
+<nav aria-label="Liens"><a href="#">Télécharger</a><a href="#">Aide</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav>
+</div></div>
+<div id="ready" aria-live="polite">
+<h1 id="verdict">MONTE SUR LE RING.</h1>
+<p id="best"></p>
+<div class="row"><button class="p" id="enter" type="button">ENTRER DANS L’ARÈNE</button><button class="s" id="share" type="button">DÉFIER UN POTE</button></div>
+<input id="share-out" readonly aria-label="Lien du défi à copier">
+<div class="row" style="margin-top:0;gap:4px"><button id="again" type="button">Rejouer</button><a class="dl" href="#">Télécharger l’app</a></div>
+</div>
+<section id="ring" aria-label="Le ring : premier duel" aria-hidden="true">
+<p class="motto">«&nbsp;La vie est un combat, accepte-le.&nbsp;»</p>
+<button id="skip" type="button">PASSER →</button>
+<h2>PREMIER ROUND</h2>
+<p class="sub">DUEL D’ÉCHAUFFEMENT · CHATS</p>
+<div class="cards">
+<div class="card a" id="ca" data-side="a"><img src="media-a.webp" alt="Chat A, coin rouge"><span class="tag">Coin rouge</span><span class="stamp">K.O.</span></div>
+<div class="card b" id="cb" data-side="b"><img src="media-b.webp" alt="Chat B, coin blanc"><span class="tag">Coin blanc</span><span class="stamp">K.O.</span></div>
+</div>
+<img id="rglove" src="glove.png" alt="Gant : glisse-le vers le chat que tu élimines" draggable="false">
+<p id="rhint">GLISSE LE GANT VERS CELUI QUI SORT</p>
+</section>
+<section id="verdict2" aria-live="polite" aria-hidden="true">
+<h2 id="v2t">VERDICT.</h2>
+<p id="v2p"></p>
+<p>Dans l’arène, ce ne sont plus des chats : ce sont des créateurs. Photos, vidéos, rap, outfit, maquillage. Cinq inconnus votent, un seul gagne.</p>
+<p class="q">«&nbsp;La vie est un combat, accepte-le.&nbsp;»</p>
+<div class="row"><a class="p" href="#" id="dl2">TÉLÉCHARGER L’APP</a><button class="s" id="share2" type="button">DÉFIER UN POTE</button></div>
+<input id="share-out2" readonly aria-label="Lien du défi à copier" style="display:none;width:min(420px,90vw);min-height:44px;padding:0 12px;background:#120c0b;border:1px solid #3a2523;border-radius:4px;color:#f8f3ef;font:14px Arial">
+<button class="small" id="again2" type="button">Recommencer depuis le sac</button>
+</section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage'),scene=$('scene'),board=$('board'),glove=$('glove'),bag=$('bag'),flash=$('flash'),hint=$('hint'),quote=$('quote'),nav=document.querySelector('nav');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Deux mises en page : paysage (ordinateur) et portrait (téléphone). Coordonnées de scène. */
+const L={
+ land:{w:1440,h:900,scene:[0,0],board:[960,120,1],quote:[120,226,360,'left'],glove:[674,597],hint:768,nav:850},
+ port:{w:800,h:1440,scene:[-320,390],board:[137,24,1.25],quote:[0,1200,800,'center'],glove:[354,987],hint:1120,nav:1350}
+};
+let lay,scale=1;
+function layout(){
+  lay=innerWidth/innerHeight<0.85?L.port:L.land;
+  stage.style.width=lay.w+'px';stage.style.height=lay.h+'px';
+  scale=Math.min(innerWidth/lay.w,innerHeight/lay.h);
+  stage.style.transform='scale('+scale+')';
+  scene.style.left=lay.scene[0]+'px';scene.style.top=lay.scene[1]+'px';
+  board.style.left=lay.board[0]+'px';board.style.top=lay.board[1]+'px';board.style.transform='scale('+lay.board[2]+')';
+  quote.style.left=lay.quote[0]+'px';quote.style.top=lay.quote[1]+'px';quote.style.width=lay.quote[2]+'px';quote.style.textAlign=lay.quote[3];
+  glove.style.left=lay.glove[0]+'px';glove.style.top=lay.glove[1]+'px';
+  hint.style.top=lay.hint+'px';$('chal').style.top=(lay.hint-34)+'px';nav.style.top=lay.nav+'px';
+}
+/* Tableau LED */
+const M={'0':'abcdef','1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg','6':'acdefg','7':'abc','8':'abcdefg','9':'abcdfg'};
+function digit(x,y,w,h,sp,r,v){
+  const pts=[],cols=Math.max(2,Math.round((w-2*sp)/sp));
+  const hs=(yy,n)=>{for(const row of[0,1])for(let i=1;i<cols;i++)pts.push([x+sp*.5+i*(w-sp)/cols,yy+row*sp,n])};
+  const vs=(xx,y0,y1,n)=>{const k=Math.max(2,Math.round((y1-y0)/sp));for(const c of[0,1])for(let i=1;i<k;i++)pts.push([xx+c*sp,y0+i*(y1-y0)/k,n])};
+  hs(y,'a');hs(y+h/2-sp/2,'g');hs(y+h-sp,'d');vs(x,y+sp,y+h/2,'f');vs(x+w-sp,y+sp,y+h/2,'b');vs(x,y+h/2,y+h-sp,'e');vs(x+w-sp,y+h/2,y+h-sp,'c');
+  let on='',off='';
+  for(const[px,py,n]of pts){const c='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="'+r+'"/>';if(M[v]&&M[v].includes(n))on+=c;else off+=c}
+  return '<g fill="#1c0607">'+off+'</g><g fill="#ff3030" filter="url(#neon)">'+on+'</g>';
+}
+const num=(x,y,w,h,sp,r,t,g)=>[...t].map((c,i)=>digit(x+i*(w+g),y,w,h,sp,r,c)).join('');
+const lbl=(x,y,t,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Arial" font-weight="700" font-size="'+s+'" letter-spacing="4" fill="#6f625e">'+t+'</text>';
+const pad=n=>String(n).padStart(3,'0');
+let power=0,best=0,hits=0;
+function drawBoard(p){
+  board.innerHTML='<defs><filter id="neon" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+  +'<rect x="1" y="1" width="418" height="268" rx="6" fill="#060404" stroke="#110b0b" stroke-width="2"/>'
+  +lbl(210,34,'PUISSANCE',13)+num(104,50,56,96,7,2.6,pad(p),14)
+  +'<line x1="24" y1="168" x2="396" y2="168" stroke="#110b0b" stroke-width="2"/>'
+  +lbl(110,194,'MEILLEUR COUP',11)+num(52,206,32,52,4.4,1.6,pad(best),10)
+  +lbl(312,194,'COUPS',11)+digit(260,206,32,52,4.4,1.6,String(hits))
+  +'<text x="312" y="244" text-anchor="middle" font-family="Arial" font-weight="700" font-size="26" fill="#6f625e">/</text>'+digit(332,206,32,52,4.4,1.6,'3');
+}
+function countUp(target){
+  if(RM){drawBoard(target);return}
+  const t0=performance.now(),d=700;
+  const step=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(target*(1-Math.pow(1-k,3)));drawBoard(v);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+/* Physique du sac : pendule amorti autour de la chaîne */
+let ang=0,vel=0,last=performance.now();
+function tick(t){
+  const dt=Math.min(32,t-last)/16.67;last=t;
+  vel+=(-0.018*ang-0.035*vel)*dt;ang+=vel*dt;
+  bag.setAttribute('transform','rotate('+ang.toFixed(2)+' 720 0) translate(720 0) scale(.78) translate(-720 0)');
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+/* Gant */
+let drag=false,ox=0,oy=0,gx=0,gy=0,trail=[],armed=true,sx0=0,sy0=0;
+const toStage=e=>{const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/scale,(e.clientY-r.top)/scale]};
+function bagBox(){ // zone de frappe du sac, en coordonnées de scène
+  const sx=lay.scene[0],sy=lay.scene[1],shift=Math.sin(ang*Math.PI/180)*-340;
+  return{x0:sx+619+shift,x1:sx+821+shift,y0:sy+167,y1:sy+508};
+}
+function setGlove(x,y){glove.style.transform='translate('+x+'px,'+y+'px)'}
+glove.addEventListener('pointerdown',e=>{
+  if(document.body.classList.contains('done'))return;
+  drag=true;armed=true;glove.classList.remove('back');glove.classList.add('drag');glove.setPointerCapture(e.pointerId);
+  const[x,y]=toStage(e);ox=x-gx;oy=y-gy;trail=[[e.clientX,e.clientY,performance.now()]];sx0=e.clientX;sy0=e.clientY;hint.style.opacity=0;
+});
+glove.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const[x,y]=toStage(e);gx=x-ox;gy=y-oy;setGlove(gx,gy);
+  const now=performance.now();trail.push([e.clientX,e.clientY,now]);while(trail.length>2&&now-trail[0][2]>60)trail.shift();
+  const cx=lay.glove[0]+46+gx,cy=lay.glove[1]+53+gy,b=bagBox();
+  if(armed&&cx>b.x0-20&&cx<b.x1+20&&cy>b.y0&&cy<b.y1)punch(cx,cy);
+});
+const release=()=>{if(!drag)return;drag=false;glove.classList.remove('drag');glove.classList.add('back');gx=0;gy=0;setGlove(0,0)};
+glove.addEventListener('pointerup',release);glove.addEventListener('pointercancel',release);
+function punch(cx,cy){
+  armed=false;
+  const a=trail[0],z=trail[trail.length-1],dt=Math.max(16,z[2]-a[2]);
+  const vx=(z[0]-a[0])/dt,vy=(z[1]-a[1])/dt,speed=Math.hypot(vx,vy)*Math.sqrt(Math.max(1,700/Math.min(innerWidth,innerHeight))); // px d'écran par ms, un peu compensé sur petit écran
+  /* Difficulté : courbe en S (il faut un vrai geste rapide), élan minimal, coup centré */
+  const base=1-Math.exp(-Math.pow(speed/8,2.4));
+  const run=Math.min(1,Math.hypot(z[0]-sx0,z[1]-sy0)/240);
+  const b=bagBox(),mid=(b.x0+b.x1)/2,off=Math.min(1,Math.abs(cx-mid)/((b.x1-b.x0)/2));
+  const aim=1-0.45*off*off;
+  const jitter=0.97+Math.random()*0.06;
+  power=Math.min(999,Math.round(1000*base*(0.4+0.6*run)*aim*jitter));
+  window.__p=power;
+  if(power<15){armed=true;return}
+  hits++;best=Math.max(best,power);
+  if(!RM)vel+=(vx>=0?-1:1)*(0.5+power/320);
+  flash.style.left=cx+'px';flash.style.top=cy+'px';flash.classList.remove('on');void flash.offsetWidth;flash.classList.add('on');
+  if(navigator.vibrate)try{navigator.vibrate(30)}catch(_){}
+  countUp(power);release();
+  if(hits>=3){document.body.classList.add('done');setTimeout(showEnd,1300)}
+}
+/* Défi partagé : le lien porte le score à battre dans le hash (#defi-812).
+   Sur le vrai site, remplacer SHARE_URL par l'adresse du site. */
+const SHARE_URL='https://claude.ai/artifact/RcNKTk1TXmb3hZNjQj1Wxo';
+let target=0;
+function readChallenge(){
+  const m=/^#defi-(\d{1,3})$/.exec(location.hash);const v=m?+m[1]:0;
+  target=v>=1&&v<=999?v:0;
+  const c=$('chal');c.textContent=target?'ON T’A DÉFIÉ : '+target+' À BATTRE':'';c.classList.toggle('on',!!target);
+}
+function showEnd(){
+  const v=$('verdict'),b=$('best');
+  if(target&&best>target){v.textContent='VICTOIRE.';b.textContent='Ton meilleur coup : '+best+'. Tu as battu '+target+'.'}
+  else if(target){v.textContent='PAS ASSEZ.';b.textContent='Ton meilleur coup : '+best+'. Il fallait plus de '+target+'.'}
+  else{v.textContent='MONTE SUR LE RING.';b.textContent='Ton meilleur coup : '+best+'.'}
+  $('share').textContent='DÉFIER UN POTE';$('share-out').classList.remove('on');
+  $('ready').classList.add('on');
+}
+$('share').addEventListener('click',async()=>{
+  const url=SHARE_URL+'#defi-'+best,text='J’ai mis '+best+' au sac DefyMe. Bats-moi.';
+  try{if(navigator.share){await navigator.share({text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);$('share').textContent='LIEN COPIÉ';setTimeout(()=>{$('share').textContent='DÉFIER UN POTE'},2200);return}catch(_){}
+  const o=$('share-out');o.value=text+' '+url;o.classList.add('on');o.focus();o.select();
+});
+addEventListener('hashchange',readChallenge);readChallenge();
+/* ---- Le ring ---- */
+const ring=$('ring'),rg=$('rglove'),cards=[$('ca'),$('cb')];
+let rdrag=false,rox=0,roy=0,rx=0,ry=0,voted=false;
+function show(el,on){el.classList.toggle('on',on);el.setAttribute('aria-hidden',on?'false':'true')}
+function openRing(){
+  $('ready').classList.remove('on');show(ring,true);voted=false;
+  cards.forEach(c=>c.classList.remove('ko','win','near'));rg.style.visibility='';$('rhint').style.opacity=1;
+}
+function setRG(x,y){rg.style.transform='translate('+x+'px,'+y+'px)'}
+rg.addEventListener('pointerdown',e=>{if(voted)return;rdrag=true;rg.classList.remove('back');rg.setPointerCapture(e.pointerId);rox=e.clientX-rx;roy=e.clientY-ry;$('rhint').style.opacity=0});
+rg.addEventListener('pointermove',e=>{
+  if(!rdrag)return;rx=e.clientX-rox;ry=e.clientY-roy;setRG(rx,ry);
+  const b=rg.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+  for(const c of cards){const k=c.getBoundingClientRect();const inside=cx>k.left&&cx<k.right&&cy>k.top&&cy<k.bottom;c.classList.toggle('near',inside);if(inside){vote(c);break}}
+});
+const rrel=()=>{if(!rdrag)return;rdrag=false;rg.classList.add('back');rx=0;ry=0;setRG(0,0)};
+rg.addEventListener('pointerup',rrel);rg.addEventListener('pointercancel',rrel);
+function vote(loser){
+  voted=true;rrel();rg.style.visibility='hidden';
+  const winner=cards.find(c=>c!==loser);const left=loser===cards[0];
+  loser.style.setProperty('--dx',(left?-1:1)*18+'px');loser.style.setProperty('--rz',(left?-1:1)*4+'deg');
+  loser.classList.remove('near');loser.classList.add('ko');winner.classList.add('win');
+  if(navigator.vibrate)try{navigator.vibrate([20,40,30])}catch(_){}
+  $('v2p').textContent='Coin '+(winner===cards[0]?'rouge':'blanc')+' l’emporte. Ton vote a compté.';
+  setTimeout(()=>{show(verdict2,true)},RM?300:1500);
+}
+const verdict2=$('verdict2');
+$('skip').addEventListener('click',()=>{$('v2p').textContent='Tu as esquivé le premier round.';show(verdict2,true)});
+$('enter').addEventListener('click',openRing);
+async function doShare(btn,out){
+  const s=best||0,url=SHARE_URL+'#defi-'+s,text='J’ai mis '+s+' au sac DefyMe. Bats-moi.';
+  try{if(navigator.share){await navigator.share({text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);btn.textContent='LIEN COPIÉ';setTimeout(()=>{btn.textContent='DÉFIER UN POTE'},2200);return}catch(_){}
+  out.value=text+' '+url;out.style.display='block';out.focus();out.select();
+}
+$('share2').addEventListener('click',()=>doShare($('share2'),$('share-out2')));
+$('again2').addEventListener('click',()=>{show(verdict2,false);show(ring,false);$('again').click()});
+
+$('again').addEventListener('click',()=>{hits=0;best=0;power=0;drawBoard(0);document.body.classList.remove('done');$('ready').classList.remove('on');hint.style.opacity=1});
+addEventListener('resize',layout);
+layout();drawBoard(0);
+}
+</script>
+</body>
+</html>
