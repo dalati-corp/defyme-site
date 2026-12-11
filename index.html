@@ -75,11 +75,12 @@ nav a{color:#8a7f7b;text-decoration:none;padding:12px 0}nav a:hover,nav a:focus-
 #topdl:hover,#topdl:focus-visible{background:#f8f3ef;color:#050404}
 body.v2 #topdl{opacity:0;pointer-events:none}
 nav a.skipsac{color:#b3a6a2}
-#verdict2{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,3.6vh,36px);padding:64px 28px 72px;overflow-y:auto;background:radial-gradient(ellipse 70% 50% at 50% 40%,#1c0d0c 0%,#050404 70%);opacity:0;pointer-events:none;transition:opacity .8s;text-align:center}
+#verdict2{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:clamp(16px,3.2vh,36px);padding:56px 28px 8px;overflow-y:auto;background:radial-gradient(ellipse 70% 50% at 50% 40%,#1c0d0c 0%,#050404 70%);opacity:0;pointer-events:none;transition:opacity .8s;text-align:center}
 @media (max-width:600px){#topdl{top:10px;right:10px;min-height:36px;padding:0 12px;font-size:11px}#ring .brand{top:18px;font-size:22px}}
 #verdict2.on{opacity:1;pointer-events:auto}
 #verdict2 h2{margin:0;font:400 clamp(40px,7vw,88px)/1 Scratched,Impact,sans-serif;letter-spacing:2px}
 #verdict2 p{margin:0;max-width:460px;font-size:17px;line-height:1.6;color:#b9aba7}
+#verdict2>.grp:first-child{margin-top:auto}
 #verdict2 .grp{display:flex;flex-direction:column;align-items:center;gap:12px}
 #winners{display:flex;gap:12px;justify-content:center}
 #winners img{width:min(22vw,92px);aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:2px solid;display:block}
@@ -89,7 +90,9 @@ nav a.skipsac{color:#b3a6a2}
 #verdict2 .punch{gap:14px}
 #verdict2 h3{margin:0;font:400 clamp(30px,5vw,46px)/1 Scratched,Impact,sans-serif;letter-spacing:2px;color:#ff4a58}
 #verdict2 .punch p{color:#cbbdb8;max-width:600px}
-#verdict2 .q{position:absolute;left:0;right:0;bottom:18px;max-width:none;font:italic 15px Georgia,serif;color:#8a7f7b}
+#verdict2 .vfoot{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#verdict2 .foot2{position:static;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-size:11px;letter-spacing:1px}#verdict2 .foot2 a{color:#6f625e;text-decoration:none;padding:8px 0}#verdict2 .foot2 a:hover{color:#f8f3ef}
+#verdict2 .q{max-width:none;font:italic 15px Georgia,serif;color:#8a7f7b}
 #verdict2 a.p,#verdict2 button.s{min-width:230px;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font:700 14px Arial;letter-spacing:3px;text-decoration:none;cursor:pointer}
 #verdict2 button.s{background:none;border:1px solid #f8f3ef9c;color:#f8f3ef}
 #verdict2 .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
@@ -182,12 +185,12 @@ nav a.skipsac{color:#b3a6a2}
 <div id="winners" aria-label="Tes vainqueurs"></div>
 <div class="grp punch">
 <h3>FINI DE RIGOLER.</h3>
-<p>Dans l’arène, ce ne sont plus des chats.<br>Ce sont des créateurs, et de vrais combats&nbsp;: photos, vidéos, rap, outfit.<br>Cinq inconnus votent. Un seul gagne.</p>
+<p>Dans l’arène, ce ne sont plus des chats.<br>Ce sont des créateurs, et de vrais championnats&nbsp;: rap, outfit, maquillage&nbsp;créatif.<br>Cinq inconnus votent. Un seul gagne.</p>
 </div>
 <div class="row col"><a class="p" href="#" id="dl2">TÉLÉCHARGER L’APP</a><button class="s" id="share2" type="button">DÉFIER UN POTE</button></div>
 <input id="share-out2" readonly aria-label="Lien du défi à copier" style="display:none;width:min(420px,90vw);min-height:44px;padding:0 12px;background:#120c0b;border:1px solid #3a2523;border-radius:4px;color:#f8f3ef;font:14px Arial">
 <button class="small" id="again2" type="button">Recommencer depuis le sac</button>
-<p class="q">«&nbsp;La vie est un combat, accepte-le.&nbsp;»</p>
+<div class="vfoot"><p class="q">«&nbsp;La vie est un combat, accepte-le.&nbsp;»</p><nav class="foot2" aria-label="Liens"><a href="#">Aide</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav></div>
 </section>
 <script>
 {
