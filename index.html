@@ -296,15 +296,30 @@ function punch(cx,cy){
   flash.style.left=cx+'px';flash.style.top=cy+'px';flash.classList.remove('on');void flash.offsetWidth;flash.classList.add('on');
   if(navigator.vibrate)try{navigator.vibrate(30)}catch(_){}
   countUp(power);release();
-  if(hits>=3){document.body.classList.add('done');setTimeout(showEnd,1300)}
+  if(hits>=3){document.body.classList.add('done');track('sac-3-coups');setTimeout(showEnd,1300)}
 }
 /* Défi partagé : le lien porte le score à battre dans le hash (#defi-812).
    Sur le vrai site, remplacer SHARE_URL par l'adresse du site. */
 const SHARE_URL=/(^|\.)defyme\.app$/.test(location.hostname)?'https://defyme.app/':'https://claude.ai/artifact/RcNKTk1TXmb3hZNjQj1Wxo';
 let target=0;
+/* Mesure d'audience : GoatCounter, sans cookies, actif seulement sur defyme.app.
+   Renseigner GC_CODE avec le code du site GoatCounter (ex. 'defyme' pour defyme.goatcounter.com). */
+const GC_CODE='';
+const gcQueue=[];
+function track(name){
+  const send=()=>{try{window.goatcounter.count({path:name,title:name,event:true})}catch(_){}};
+  if(window.goatcounter&&window.goatcounter.count)send();else gcQueue.push(name);
+}
+if(GC_CODE&&/(^|\.)defyme\.app$/.test(location.hostname)){
+  const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://'+GC_CODE+'.goatcounter.com/count';
+  s.onload=()=>{setTimeout(()=>{while(gcQueue.length)track(gcQueue.shift())},300)};
+  document.head.appendChild(s);
+}
 function readChallenge(){
   const m=/^#defi-(\d{1,3})$/.exec(location.hash);const v=m?+m[1]:0;
   target=v>=1&&v<=999?v:0;
+  if(target)track('defi-ouvert');
   const c=$('chal');c.textContent=target?'ON T’A DÉFIÉ : '+target+' À BATTRE':'';c.classList.toggle('on',!!target);
 }
 function showEnd(){
@@ -315,12 +330,7 @@ function showEnd(){
   $('share').textContent='DÉFIER UN POTE';$('share-out').classList.remove('on');
   $('ready').classList.add('on');
 }
-$('share').addEventListener('click',async()=>{
-  const url=SHARE_URL+'#defi-'+best,text='J’ai mis '+best+' au sac DefyMe. Bats-moi.';
-  try{if(navigator.share){await navigator.share({text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(text+' '+url);$('share').textContent='LIEN COPIÉ';setTimeout(()=>{$('share').textContent='DÉFIER UN POTE'},2200);return}catch(_){}
-  const o=$('share-out');o.value=text+' '+url;o.classList.add('on');o.focus();o.select();
-});
+$('share').addEventListener('click',()=>doShare($('share'),$('share-out'),'sac'));
 addEventListener('hashchange',readChallenge);readChallenge();
 /* ---- Le ring ---- */
 const ring=$('ring'),rg=$('rglove'),cards=[$('ca'),$('cb')];
@@ -369,20 +379,23 @@ function vote(loser){
   setTimeout(()=>{
     round++;
     if(round<3){setRound();return}
-    endRing('TES TROIS VAINQUEURS\nROUGE '+wins.a+' – BLEU '+wins.b);
+    track('ring-termine');endRing('TES TROIS VAINQUEURS\nROUGE '+wins.a+' – BLEU '+wins.b);
   },RM?300:1300);
 }
 const verdict2=$('verdict2');
-$('skip').addEventListener('click',()=>{endRing(round?'TU AS QUITTÉ LE RING AVANT LA FIN':'TU AS ESQUIVÉ LE RING')});
-$('skipsac').addEventListener('click',e=>{e.preventDefault();openRing()});
+$('skip').addEventListener('click',()=>{track('ring-passe');endRing(round?'TU AS QUITTÉ LE RING AVANT LA FIN':'TU AS ESQUIVÉ LE RING')});
+$('skipsac').addEventListener('click',e=>{e.preventDefault();track('sac-passe');openRing()});
 $('enter').addEventListener('click',openRing);
-async function doShare(btn,out){
+async function doShare(btn,out,from){
   const s=best||0,url=s?SHARE_URL+'#defi-'+s:SHARE_URL,text=s?'J’ai mis '+s+' au sac DefyMe. Bats-moi.':'Entre dans l’arène DefyMe. La vie est un combat, accepte-le.';
-  try{if(navigator.share){await navigator.share({text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(text+' '+url);btn.textContent='LIEN COPIÉ';setTimeout(()=>{btn.textContent='DÉFIER UN POTE'},2200);return}catch(_){}
-  out.value=text+' '+url;out.style.display='block';out.focus();out.select();
+  try{if(navigator.share){await navigator.share({text,url});track('defi-envoye-'+from);return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);track('defi-copie-'+from);btn.textContent='LIEN COPIÉ';setTimeout(()=>{btn.textContent='DÉFIER UN POTE'},2200);return}catch(_){}
+  track('defi-affiche-'+from);out.value=text+' '+url;out.style.display='block';out.classList.add('on');out.focus();out.select();
 }
-$('share2').addEventListener('click',()=>doShare($('share2'),$('share-out2')));
+$('share2').addEventListener('click',()=>doShare($('share2'),$('share-out2'),'verdict'));
+$('topdl').addEventListener('click',()=>track('telecharger-haut'));
+document.querySelector('#ready a.dl').addEventListener('click',()=>track('telecharger-sac'));
+$('dl2').addEventListener('click',()=>track('telecharger-verdict'));
 $('again2').addEventListener('click',()=>{show(verdict2,false);show(ring,false);document.body.classList.remove('v2');$('again').click()});
 
 $('again').addEventListener('click',()=>{hits=0;best=0;power=0;drawBoard(0);document.body.classList.remove('done');$('ready').classList.remove('on');hint.style.opacity=1});
