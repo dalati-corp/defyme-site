@@ -75,12 +75,18 @@ nav a{color:#8a7f7b;text-decoration:none;padding:12px 0}nav a:hover,nav a:focus-
 #topdl:hover,#topdl:focus-visible{background:#f8f3ef;color:#050404}
 body.v2 #topdl{opacity:0;pointer-events:none}
 nav a.skipsac{color:#b3a6a2}
-#verdict2{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#000000f6;opacity:0;pointer-events:none;transition:opacity .8s;text-align:center}
+#verdict2{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,3.6vh,36px);padding:64px 28px 72px;overflow-y:auto;background:radial-gradient(ellipse 70% 50% at 50% 40%,#1c0d0c 0%,#050404 70%);opacity:0;pointer-events:none;transition:opacity .8s;text-align:center}
 @media (max-width:600px){#topdl{top:10px;right:10px;min-height:36px;padding:0 12px;font-size:11px}#ring .brand{top:18px;font-size:22px}}
 #verdict2.on{opacity:1;pointer-events:auto}
 #verdict2 h2{margin:0;font:400 clamp(40px,7vw,88px)/1 Scratched,Impact,sans-serif;letter-spacing:2px}
-#verdict2 p{margin:0;max-width:560px;font-size:18px;line-height:1.55;color:#cbbdb8}
-#verdict2 .q{font:italic 20px Georgia,serif;color:#cfc2be}
+#verdict2 p{margin:0;max-width:460px;font-size:17px;line-height:1.6;color:#b9aba7}
+#verdict2 .grp{display:flex;flex-direction:column;align-items:center;gap:12px}
+#winners{display:flex;gap:12px;justify-content:center}
+#winners img{width:min(22vw,92px);aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:2px solid;display:block}
+#winners img.a{border-color:#e01a33;box-shadow:0 0 18px #e01a3355}#winners img.b{border-color:#bac3ff;box-shadow:0 0 18px #bac3ff44}
+#verdict2 .lbl{font-size:12px;letter-spacing:3px;color:#8a7f7b;white-space:pre-line;line-height:1.9}
+#verdict2 .row.col{flex-direction:column;align-items:center;gap:12px;margin-top:0}
+#verdict2 .q{position:absolute;left:0;right:0;bottom:18px;max-width:none;font:italic 15px Georgia,serif;color:#8a7f7b}
 #verdict2 a.p,#verdict2 button.s{min-width:230px;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font:700 14px Arial;letter-spacing:3px;text-decoration:none;cursor:pointer}
 #verdict2 button.s{background:none;border:1px solid #f8f3ef9c;color:#f8f3ef}
 #verdict2 .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
@@ -166,13 +172,16 @@ nav a.skipsac{color:#b3a6a2}
 <nav class="foot" aria-label="Liens"><a href="#">Aide</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav>
 </section>
 <section id="verdict2" aria-live="polite" aria-hidden="true">
+<div class="grp">
 <h2 id="v2t">VERDICT.</h2>
-<p id="v2p"></p>
-<p>Dans l’arène, ce ne sont plus des chats : ce sont des créateurs. Photos, vidéos, rap, outfit, maquillage. Cinq inconnus votent, un seul gagne.</p>
-<p class="q">«&nbsp;La vie est un combat, accepte-le.&nbsp;»</p>
-<div class="row"><a class="p" href="#" id="dl2">TÉLÉCHARGER L’APP</a><button class="s" id="share2" type="button">DÉFIER UN POTE</button></div>
+<p class="lbl" id="v2p"></p>
+</div>
+<div id="winners" aria-label="Tes vainqueurs"></div>
+<p>Dans l’arène, ce sont des créateurs qui s’affrontent&nbsp;: photos, vidéos, rap, outfit. Cinq inconnus votent, un seul gagne.</p>
+<div class="row col"><a class="p" href="#" id="dl2">TÉLÉCHARGER L’APP</a><button class="s" id="share2" type="button">DÉFIER UN POTE</button></div>
 <input id="share-out2" readonly aria-label="Lien du défi à copier" style="display:none;width:min(420px,90vw);min-height:44px;padding:0 12px;background:#120c0b;border:1px solid #3a2523;border-radius:4px;color:#f8f3ef;font:14px Arial">
 <button class="small" id="again2" type="button">Recommencer depuis le sac</button>
+<p class="q">«&nbsp;La vie est un combat, accepte-le.&nbsp;»</p>
 </section>
 <script>
 {
@@ -309,7 +318,7 @@ function show(el,on){el.classList.toggle('on',on);el.setAttribute('aria-hidden',
 const CATS=Array.from({length:22},(_,i)=>'cats/c'+String(i+1).padStart(2,'0')+'.webp');
 const FALLBACK=['media-a.webp','media-b.webp'];
 const ROUNDS=['PREMIER ROUND','SECOND ROUND','ROUND FINAL'];
-let pick=[],round=0,wins={a:0,b:0};
+let pick=[],round=0,wins={a:0,b:0},winners=[];
 function drawCats(){
   const pool=CATS.slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
   pick=pool.length>=6?pool.slice(0,6):pool.concat(FALLBACK,FALLBACK,FALLBACK).slice(0,6);
@@ -321,11 +330,13 @@ function setRound(){
   voted=false;rg.style.visibility='';$('rhint').style.opacity=1;
 }
 function openRing(){
-  drawCats();round=0;wins={a:0,b:0};
+  drawCats();round=0;wins={a:0,b:0};winners=[];
   $('ready').classList.remove('on');document.body.classList.add('done');show(ring,true);setRound();
 }
 function endRing(text){
-  $('v2p').textContent=text;document.body.classList.add('v2');show(verdict2,true);
+  $('v2p').textContent=text;
+  const w=$('winners');w.replaceChildren(...winners.map(([s,c])=>{const i=new Image();i.src=s;i.className=c;i.alt='Vainqueur coin '+(c==='a'?'rouge':'bleu');return i}));w.style.display=winners.length?'':'none';
+  document.body.classList.add('v2');show(verdict2,true);
 }
 function setRG(x,y){rg.style.transform='translate('+x+'px,'+y+'px)'}
 rg.addEventListener('pointerdown',e=>{if(voted)return;rdrag=true;rg.classList.remove('back');rg.setPointerCapture(e.pointerId);rox=e.clientX-rx;roy=e.clientY-ry;$('rhint').style.opacity=0});
@@ -342,15 +353,15 @@ function vote(loser){
   loser.style.setProperty('--dx',(left?-1:1)*18+'px');loser.style.setProperty('--rz',(left?-1:1)*4+'deg');
   loser.classList.remove('near');loser.classList.add('ko');winner.classList.add('win');
   if(navigator.vibrate)try{navigator.vibrate([20,40,30])}catch(_){}
-  wins[winner===cards[0]?'a':'b']++;
+  const side=winner===cards[0]?'a':'b';wins[side]++;winners.push([winner.querySelector('img').getAttribute('src'),side]);
   setTimeout(()=>{
     round++;
     if(round<3){setRound();return}
-    endRing('Trois rounds, trois verdicts. Coin rouge '+wins.a+', coin bleu '+wins.b+'.');
+    endRing('TES TROIS VAINQUEURS\nROUGE '+wins.a+' – BLEU '+wins.b);
   },RM?300:1300);
 }
 const verdict2=$('verdict2');
-$('skip').addEventListener('click',()=>{endRing(round?'Tu as quitté le ring avant la fin.':'Tu as esquivé le ring.')});
+$('skip').addEventListener('click',()=>{endRing(round?'TU AS QUITTÉ LE RING AVANT LA FIN':'TU AS ESQUIVÉ LE RING')});
 $('skipsac').addEventListener('click',e=>{e.preventDefault();openRing()});
 $('enter').addEventListener('click',openRing);
 async function doShare(btn,out){
