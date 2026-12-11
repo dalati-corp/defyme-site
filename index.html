@@ -342,7 +342,7 @@ const ring=$('ring'),rg=$('rglove'),cards=[$('ca'),$('cb')];
 let rdrag=false,rox=0,roy=0,rx=0,ry=0,voted=false;
 function show(el,on){el.classList.toggle('on',on);el.setAttribute('aria-hidden',on?'false':'true')}
 /* Réserve de chats : deux tirés au hasard à chaque visite (images libres Unsplash, recadrées 9:16) */
-const CATS=Array.from({length:22},(_,i)=>'cats/c'+String(i+1).padStart(2,'0')+'.webp');
+const CATS=Array.from({length:25},(_,i)=>'cats/c'+String(i+1).padStart(2,'0')+'.webp');
 const FALLBACK=['media-a.webp','media-b.webp'];
 const ROUNDS=['PREMIER ROUND','SECOND ROUND','ROUND FINAL'],THEMES=['Le plus classe','Le plus drôle','Le plus prêt à se battre'];
 let pick=[],round=0,wins={a:0,b:0},winners=[];
