@@ -304,7 +304,7 @@ const SHARE_URL=/(^|\.)defyme\.app$/.test(location.hostname)?'https://defyme.app
 let target=0;
 /* Mesure d'audience : GoatCounter, sans cookies, actif seulement sur defyme.app.
    Renseigner GC_CODE avec le code du site GoatCounter (ex. 'defyme' pour defyme.goatcounter.com). */
-const GC_CODE='dalati-corp';
+const GC_CODE='defyme';
 const gcQueue=[];
 function track(name){
   const send=()=>{try{window.goatcounter.count({path:name,title:name,event:true})}catch(_){}};
