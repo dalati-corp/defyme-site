@@ -85,7 +85,10 @@ nav a.skipsac{color:#b3a6a2}
 #winners img{width:min(22vw,92px);aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:2px solid;display:block}
 #winners img.a{border-color:#e01a33;box-shadow:0 0 18px #e01a3355}#winners img.b{border-color:#bac3ff;box-shadow:0 0 18px #bac3ff44}
 #verdict2 .lbl{font-size:12px;letter-spacing:3px;color:#8a7f7b;white-space:pre-line;line-height:1.9}
-#verdict2 .row.col{flex-direction:column;align-items:center;gap:12px;margin-top:0}
+#verdict2 .row.col{flex-direction:column;align-items:center;gap:12px;margin-top:clamp(10px,3vh,32px)}
+#verdict2 .punch{gap:14px}
+#verdict2 h3{margin:0;font:400 clamp(30px,5vw,46px)/1 Scratched,Impact,sans-serif;letter-spacing:2px;color:#ff4a58}
+#verdict2 .punch p{color:#cbbdb8;max-width:600px}
 #verdict2 .q{position:absolute;left:0;right:0;bottom:18px;max-width:none;font:italic 15px Georgia,serif;color:#8a7f7b}
 #verdict2 a.p,#verdict2 button.s{min-width:230px;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font:700 14px Arial;letter-spacing:3px;text-decoration:none;cursor:pointer}
 #verdict2 button.s{background:none;border:1px solid #f8f3ef9c;color:#f8f3ef}
@@ -177,7 +180,10 @@ nav a.skipsac{color:#b3a6a2}
 <p class="lbl" id="v2p"></p>
 </div>
 <div id="winners" aria-label="Tes vainqueurs"></div>
-<p>Dans l’arène, ce sont des créateurs qui s’affrontent&nbsp;: photos, vidéos, rap, outfit. Cinq inconnus votent, un seul gagne.</p>
+<div class="grp punch">
+<h3>FINI DE RIGOLER.</h3>
+<p>Dans l’arène, ce ne sont plus des chats.<br>Ce sont des créateurs, et de vrais combats&nbsp;: photos, vidéos, rap, outfit.<br>Cinq inconnus votent. Un seul gagne.</p>
+</div>
 <div class="row col"><a class="p" href="#" id="dl2">TÉLÉCHARGER L’APP</a><button class="s" id="share2" type="button">DÉFIER UN POTE</button></div>
 <input id="share-out2" readonly aria-label="Lien du défi à copier" style="display:none;width:min(420px,90vw);min-height:44px;padding:0 12px;background:#120c0b;border:1px solid #3a2523;border-radius:4px;color:#f8f3ef;font:14px Arial">
 <button class="small" id="again2" type="button">Recommencer depuis le sac</button>
