@@ -78,7 +78,7 @@ nav a{color:#8a7f7b;text-decoration:none;padding:12px 0}nav a:hover,nav a:focus-
 #topdl{position:fixed;top:14px;right:16px;z-index:40;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #f8f3efb3;border-radius:4px;color:#f8f3ef;background:#000000aa;font:700 12px Arial,sans-serif;letter-spacing:2.5px;text-decoration:none;transition:opacity .4s}
 #topdl:hover,#topdl:focus-visible{background:#f8f3ef;color:#050404}
 body.v2 #topdl{opacity:0;pointer-events:none}
-nav a.skipsac{color:#b3a6a2}
+nav a.skipsac{color:#b3a6a2;flex-basis:100%;text-align:center}
 #verdict2{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:clamp(16px,3.2vh,36px);padding:56px 28px 8px;overflow-y:auto;background:radial-gradient(ellipse 70% 50% at 50% 40%,#1c0d0c 0%,#050404 70%);opacity:0;pointer-events:none;transition:opacity .8s;text-align:center}
 @media (max-width:600px){#topdl{top:12px;right:12px;min-height:36px;padding:0 12px;font-size:11px}#ring .brand{top:20px;left:18px;right:auto;font-size:22px}.card{width:min(40vw,25vh)}#rhint{font-size:11px;letter-spacing:2px}#ring{padding-top:76px}}
 #verdict2.on{opacity:1;pointer-events:auto}
@@ -158,7 +158,7 @@ nav a.skipsac{color:#b3a6a2}
 <img id="glove" src="glove.png" alt="Gant DefyMe : glisse-le vers le sac pour frapper" draggable="false">
 <p id="chal"></p>
 <p class="hint" id="hint">GLISSE LE GANT VERS LE SAC POUR FRAPPER</p>
-<nav aria-label="Liens"><a href="#" class="skipsac" id="skipsac">Passer l’échauffement →</a><a href="#">Aide</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav>
+<nav aria-label="Liens"><a href="#" class="skipsac" id="skipsac">Passer l’échauffement →</a><a href="#">Aide</a><a href="#">Conditions</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav>
 </div></div>
 <div id="ready" aria-live="polite">
 <h1 id="verdict">MONTE SUR LE RING.</h1>
@@ -178,7 +178,7 @@ nav a.skipsac{color:#b3a6a2}
 <img id="rglove" src="glove.png" alt="Gant : glisse-le vers le chat que tu élimines" draggable="false">
 <div class="rfoot"><p id="rhint">GLISSE LE PUNCH VERS LE PERDANT</p>
 <button id="skip" type="button">PASSER →</button></div>
-<nav class="foot" aria-label="Liens"><a href="#">Aide</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav>
+<nav class="foot" aria-label="Liens"><a href="#">Aide</a><a href="#">Conditions</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav>
 </section>
 <section id="verdict2" aria-live="polite" aria-hidden="true">
 <div class="grp">
@@ -193,7 +193,7 @@ nav a.skipsac{color:#b3a6a2}
 <div class="row col"><a class="p" href="#" id="dl2">TÉLÉCHARGER L’APP</a><button class="s" id="share2" type="button">DÉFIER UN POTE</button></div>
 <input id="share-out2" readonly aria-label="Lien du défi à copier" style="display:none;width:min(420px,90vw);min-height:44px;padding:0 12px;background:#120c0b;border:1px solid #3a2523;border-radius:4px;color:#f8f3ef;font:14px Arial">
 <button class="small" id="again2" type="button">Recommencer depuis le sac</button>
-<div class="vfoot"><p class="q">«&nbsp;La vie est un combat, accepte-le.&nbsp;»</p><nav class="foot2" aria-label="Liens"><a href="#">Aide</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav></div>
+<div class="vfoot"><p class="q">«&nbsp;La vie est un combat, accepte-le.&nbsp;»</p><nav class="foot2" aria-label="Liens"><a href="#">Aide</a><a href="#">Conditions</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav></div>
 </section>
 <script>
 {
@@ -202,12 +202,17 @@ const stage=$('stage'),scene=$('scene'),board=$('board'),glove=$('glove'),bag=$(
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Deux mises en page : paysage (ordinateur) et portrait (téléphone). Coordonnées de scène. */
 const L={
- land:{w:1440,h:900,scene:[0,0],board:[960,120,1],quote:[120,226,360,'left'],glove:[674,597],hint:768,nav:850},
- port:{w:800,h:1440,scene:[-320,390],board:[137,24,1.25],quote:[0,1200,800,'center'],glove:[354,987],hint:1120,nav:1350}
+ land:{w:1440,h:900,scene:[0,0],board:[960,120,1],quote:[120,226,360,'left'],glove:[674,597],hint:768,nav:822},
+ port:{w:800,h:1440,scene:[-320,470],board:[137,104,1.25],quote:[0,1200,800,'center'],glove:[354,1067],hint:1120,nav:1350}
 };
 let lay,scale=1;
 function layout(){
-  lay=innerWidth/innerHeight<0.85?L.port:L.land;
+  const P=innerWidth/innerHeight<0.85;
+  if(P){
+    /* Portrait : la scène s'allonge selon l'écran, l'espace en plus va sous le gant */
+    const H=Math.max(1580,Math.min(1880,Math.round(800*innerHeight/innerWidth))),e=H-1580;
+    lay=Object.assign({},L.port,{h:H,hint:1230+Math.round(e*.3),quote:[0,1320+Math.round(e*.55),800,'center'],nav:1460+Math.round(e*.9)});
+  }else lay=L.land;
   stage.style.width=lay.w+'px';stage.style.height=lay.h+'px';
   scale=Math.min(innerWidth/lay.w,innerHeight/lay.h);
   stage.style.transform='scale('+scale+')';
@@ -215,7 +220,7 @@ function layout(){
   board.style.left=lay.board[0]+'px';board.style.top=lay.board[1]+'px';board.style.transform='scale('+lay.board[2]+')';
   quote.style.left=lay.quote[0]+'px';quote.style.top=lay.quote[1]+'px';quote.style.width=lay.quote[2]+'px';quote.style.textAlign=lay.quote[3];
   glove.style.left=lay.glove[0]+'px';glove.style.top=lay.glove[1]+'px';
-  hint.style.top=lay.hint+'px';const P=lay===L.port;hint.style.fontSize=P?'21px':'12px';nav.style.fontSize=P?'22px':'12px';nav.style.gap=P?'34px':'28px';$('chal').style.fontSize=P?'24px':'15px';$('chal').style.top=(lay.hint-34)+'px';nav.style.top=lay.nav+'px';
+  hint.style.top=lay.hint+'px';hint.style.fontSize=P?'21px':'12px';nav.style.fontSize=P?'22px':'12px';nav.style.gap=P?'6px 34px':'4px 28px';quote.style.fontSize=P?'30px':'';$('chal').style.fontSize=P?'24px':'15px';$('chal').style.top=(lay.hint-(P?46:34))+'px';nav.style.top=lay.nav+'px';
 }
 /* Tableau LED */
 const M={'0':'abcdef','1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg','6':'acdefg','7':'abc','8':'abcdefg','9':'abcdfg'};
