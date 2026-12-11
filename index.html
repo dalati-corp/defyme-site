@@ -298,7 +298,7 @@ const ring=$('ring'),rg=$('rglove'),cards=[$('ca'),$('cb')];
 let rdrag=false,rox=0,roy=0,rx=0,ry=0,voted=false;
 function show(el,on){el.classList.toggle('on',on);el.setAttribute('aria-hidden',on?'false':'true')}
 /* Réserve de chats : deux tirés au hasard à chaque visite (images libres Unsplash, recadrées 9:16) */
-const CATS=Array.from({length:14},(_,i)=>'cats/c'+String(i+1).padStart(2,'0')+'.webp');
+const CATS=Array.from({length:22},(_,i)=>'cats/c'+String(i+1).padStart(2,'0')+'.webp');
 const FALLBACK=['media-a.webp','media-b.webp'];
 function drawCats(){
   const pool=CATS.slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
