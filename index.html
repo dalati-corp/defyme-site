@@ -56,7 +56,7 @@ nav a{color:#8a7f7b;text-decoration:none;padding:12px 0}nav a:hover,nav a:focus-
 .cards{display:flex;gap:clamp(12px,3vw,40px);align-items:center;justify-content:center}
 .card{position:relative;width:min(42vw,28vh,260px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:2px solid;background:#120c0b;transition:transform .35s,opacity .6s,filter .6s,box-shadow .6s}
 .card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.card.a{border-color:#e01a33;box-shadow:0 0 28px #e01a3333}.card.b{border-color:#f8f3ef;box-shadow:0 0 28px #f8f3ef22}
+.card.a{border-color:#e01a33;box-shadow:0 0 28px #e01a3333}.card.b{border-color:#bac3ff;box-shadow:0 0 28px #bac3ff33}
 .card .tag{position:absolute;left:8px;bottom:8px;padding:4px 10px;border-radius:999px;background:#000a;border:1px solid #fff3;font-size:11px;font-weight:700;letter-spacing:1px}
 .card.near{transform:scale(1.03)}
 .card.ko{animation:ko .5s ease-out forwards}
@@ -67,10 +67,16 @@ nav a{color:#8a7f7b;text-decoration:none;padding:12px 0}nav a:hover,nav a:focus-
 #rglove{position:relative;width:78px;height:91px;padding:30px;margin:-30px;box-sizing:content-box;cursor:grab;filter:drop-shadow(0 0 14px #e01a3399);touch-action:none;will-change:transform;z-index:2}
 #rglove.back{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 #rhint{margin:0;font-size:12px;letter-spacing:3px;color:#8a7f7b}
-#skip{position:absolute;top:14px;right:18px;background:none;border:0;color:#8a7f7b;font:12px Arial;letter-spacing:2px;cursor:pointer;padding:12px}
-#ring .motto{position:absolute;top:18px;left:22px;margin:0;font:italic 15px Georgia,serif;color:#8a7f7b}
+#skip{background:none;border:0;color:#8a7f7b;font:12px Arial;letter-spacing:2px;cursor:pointer;padding:10px;margin-top:-6px}#skip:hover,#skip:focus-visible{color:#f8f3ef}
+#ring .brand{position:absolute;top:16px;left:0;right:0;margin:0;font:400 26px/1 Scratched,Impact,sans-serif;letter-spacing:1px;color:#e8d6d2;pointer-events:none}
+#ring .foot{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:24px;font-size:11px;letter-spacing:1px;flex-wrap:wrap}
+#ring .foot a{color:#6f625e;text-decoration:none;padding:10px 0}#ring .foot a:hover{color:#f8f3ef}
+#topdl{position:fixed;top:14px;right:16px;z-index:40;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #f8f3efb3;border-radius:4px;color:#f8f3ef;background:#000000aa;font:700 12px Arial,sans-serif;letter-spacing:2.5px;text-decoration:none;transition:opacity .4s}
+#topdl:hover,#topdl:focus-visible{background:#f8f3ef;color:#050404}
+body.v2 #topdl{opacity:0;pointer-events:none}
+nav a.skipsac{color:#b3a6a2}
 #verdict2{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#000000f6;opacity:0;pointer-events:none;transition:opacity .8s;text-align:center}
-@media (max-width:600px){#ring .motto{display:none}}
+@media (max-width:600px){#topdl{top:10px;right:10px;min-height:36px;padding:0 12px;font-size:11px}#ring .brand{top:18px;font-size:22px}}
 #verdict2.on{opacity:1;pointer-events:auto}
 #verdict2 h2{margin:0;font:400 clamp(40px,7vw,88px)/1 Scratched,Impact,sans-serif;letter-spacing:2px}
 #verdict2 p{margin:0;max-width:560px;font-size:18px;line-height:1.55;color:#cbbdb8}
@@ -136,7 +142,7 @@ nav a{color:#8a7f7b;text-decoration:none;padding:12px 0}nav a:hover,nav a:focus-
 <img id="glove" src="glove.png" alt="Gant DefyMe : glisse-le vers le sac pour frapper" draggable="false">
 <p id="chal"></p>
 <p class="hint" id="hint">GLISSE LE GANT VERS LE SAC POUR FRAPPER</p>
-<nav aria-label="Liens"><a href="#">Télécharger</a><a href="#">Aide</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav>
+<nav aria-label="Liens"><a href="#" class="skipsac" id="skipsac">Passer l’échauffement →</a><a href="#">Aide</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav>
 </div></div>
 <div id="ready" aria-live="polite">
 <h1 id="verdict">MONTE SUR LE RING.</h1>
@@ -145,17 +151,19 @@ nav a{color:#8a7f7b;text-decoration:none;padding:12px 0}nav a:hover,nav a:focus-
 <input id="share-out" readonly aria-label="Lien du défi à copier">
 <div class="row" style="margin-top:0;gap:4px"><button id="again" type="button">Rejouer</button><a class="dl" href="#">Télécharger l’app</a></div>
 </div>
-<section id="ring" aria-label="Le ring : premier duel" aria-hidden="true">
-<p class="motto">«&nbsp;La vie est un combat, accepte-le.&nbsp;»</p>
-<button id="skip" type="button">PASSER →</button>
-<h2>PREMIER ROUND</h2>
-<p class="sub">DUEL D’ÉCHAUFFEMENT · CHATS</p>
+<a id="topdl" href="#">TÉLÉCHARGER</a>
+<section id="ring" aria-label="Le ring : trois duels de chats" aria-hidden="true">
+<p class="brand" aria-hidden="true">DEFYME</p>
+<h2 id="rtitle">PREMIER ROUND</h2>
+<p class="sub" id="rsub">DUEL D’ÉCHAUFFEMENT · CHATS · 1/3</p>
 <div class="cards">
 <div class="card a" id="ca" data-side="a"><img src="media-a.webp" alt="Chat A, coin rouge"><span class="tag">Coin rouge</span><span class="stamp">K.O.</span></div>
-<div class="card b" id="cb" data-side="b"><img src="media-b.webp" alt="Chat B, coin blanc"><span class="tag">Coin blanc</span><span class="stamp">K.O.</span></div>
+<div class="card b" id="cb" data-side="b"><img src="media-b.webp" alt="Chat B, coin bleu"><span class="tag">Coin bleu</span><span class="stamp">K.O.</span></div>
 </div>
 <img id="rglove" src="glove.png" alt="Gant : glisse-le vers le chat que tu élimines" draggable="false">
-<p id="rhint">GLISSE LE GANT VERS CELUI QUI SORT</p>
+<p id="rhint">GLISSE LE PUNCH VERS LE PERDANT</p>
+<button id="skip" type="button">PASSER →</button>
+<nav class="foot" aria-label="Liens"><a href="#">Aide</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav>
 </section>
 <section id="verdict2" aria-live="polite" aria-hidden="true">
 <h2 id="v2t">VERDICT.</h2>
@@ -186,7 +194,7 @@ function layout(){
   board.style.left=lay.board[0]+'px';board.style.top=lay.board[1]+'px';board.style.transform='scale('+lay.board[2]+')';
   quote.style.left=lay.quote[0]+'px';quote.style.top=lay.quote[1]+'px';quote.style.width=lay.quote[2]+'px';quote.style.textAlign=lay.quote[3];
   glove.style.left=lay.glove[0]+'px';glove.style.top=lay.glove[1]+'px';
-  hint.style.top=lay.hint+'px';$('chal').style.top=(lay.hint-34)+'px';nav.style.top=lay.nav+'px';
+  hint.style.top=lay.hint+'px';const P=lay===L.port;hint.style.fontSize=P?'21px':'12px';nav.style.fontSize=P?'22px':'12px';nav.style.gap=P?'34px':'28px';$('chal').style.fontSize=P?'24px':'15px';$('chal').style.top=(lay.hint-34)+'px';nav.style.top=lay.nav+'px';
 }
 /* Tableau LED */
 const M={'0':'abcdef','1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg','6':'acdefg','7':'abc','8':'abcdefg','9':'abcdfg'};
@@ -300,15 +308,24 @@ function show(el,on){el.classList.toggle('on',on);el.setAttribute('aria-hidden',
 /* Réserve de chats : deux tirés au hasard à chaque visite (images libres Unsplash, recadrées 9:16) */
 const CATS=Array.from({length:22},(_,i)=>'cats/c'+String(i+1).padStart(2,'0')+'.webp');
 const FALLBACK=['media-a.webp','media-b.webp'];
+const ROUNDS=['PREMIER ROUND','SECOND ROUND','ROUND FINAL'];
+let pick=[],round=0,wins={a:0,b:0};
 function drawCats(){
   const pool=CATS.slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
-  const pick=pool.concat(FALLBACK).slice(0,2);
-  cards.forEach((c,i)=>{c.querySelector('img').src=pick[i]});
+  pick=pool.length>=6?pool.slice(0,6):pool.concat(FALLBACK,FALLBACK,FALLBACK).slice(0,6);
+  pick.forEach(s=>{const i=new Image();i.src=s});
+}
+function setRound(){
+  $('rtitle').textContent=ROUNDS[round];$('rsub').textContent='DUEL D’ÉCHAUFFEMENT · CHATS · '+(round+1)+'/3';
+  cards.forEach((c,i)=>{c.classList.remove('ko','win','near');c.querySelector('img').src=pick[round*2+i]});
+  voted=false;rg.style.visibility='';$('rhint').style.opacity=1;
 }
 function openRing(){
-  drawCats();
-  $('ready').classList.remove('on');show(ring,true);voted=false;
-  cards.forEach(c=>c.classList.remove('ko','win','near'));rg.style.visibility='';$('rhint').style.opacity=1;
+  drawCats();round=0;wins={a:0,b:0};
+  $('ready').classList.remove('on');document.body.classList.add('done');show(ring,true);setRound();
+}
+function endRing(text){
+  $('v2p').textContent=text;document.body.classList.add('v2');show(verdict2,true);
 }
 function setRG(x,y){rg.style.transform='translate('+x+'px,'+y+'px)'}
 rg.addEventListener('pointerdown',e=>{if(voted)return;rdrag=true;rg.classList.remove('back');rg.setPointerCapture(e.pointerId);rox=e.clientX-rx;roy=e.clientY-ry;$('rhint').style.opacity=0});
@@ -325,20 +342,25 @@ function vote(loser){
   loser.style.setProperty('--dx',(left?-1:1)*18+'px');loser.style.setProperty('--rz',(left?-1:1)*4+'deg');
   loser.classList.remove('near');loser.classList.add('ko');winner.classList.add('win');
   if(navigator.vibrate)try{navigator.vibrate([20,40,30])}catch(_){}
-  $('v2p').textContent='Coin '+(winner===cards[0]?'rouge':'blanc')+' l’emporte. Ton vote a compté.';
-  setTimeout(()=>{show(verdict2,true)},RM?300:1500);
+  wins[winner===cards[0]?'a':'b']++;
+  setTimeout(()=>{
+    round++;
+    if(round<3){setRound();return}
+    endRing('Trois rounds, trois verdicts. Coin rouge '+wins.a+', coin bleu '+wins.b+'.');
+  },RM?300:1300);
 }
 const verdict2=$('verdict2');
-$('skip').addEventListener('click',()=>{$('v2p').textContent='Tu as esquivé le premier round.';show(verdict2,true)});
+$('skip').addEventListener('click',()=>{endRing(round?'Tu as quitté le ring avant la fin.':'Tu as esquivé le ring.')});
+$('skipsac').addEventListener('click',e=>{e.preventDefault();openRing()});
 $('enter').addEventListener('click',openRing);
 async function doShare(btn,out){
-  const s=best||0,url=SHARE_URL+'#defi-'+s,text='J’ai mis '+s+' au sac DefyMe. Bats-moi.';
+  const s=best||0,url=s?SHARE_URL+'#defi-'+s:SHARE_URL,text=s?'J’ai mis '+s+' au sac DefyMe. Bats-moi.':'Entre dans l’arène DefyMe. La vie est un combat, accepte-le.';
   try{if(navigator.share){await navigator.share({text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+' '+url);btn.textContent='LIEN COPIÉ';setTimeout(()=>{btn.textContent='DÉFIER UN POTE'},2200);return}catch(_){}
   out.value=text+' '+url;out.style.display='block';out.focus();out.select();
 }
 $('share2').addEventListener('click',()=>doShare($('share2'),$('share-out2')));
-$('again2').addEventListener('click',()=>{show(verdict2,false);show(ring,false);$('again').click()});
+$('again2').addEventListener('click',()=>{show(verdict2,false);show(ring,false);document.body.classList.remove('v2');$('again').click()});
 
 $('again').addEventListener('click',()=>{hits=0;best=0;power=0;drawBoard(0);document.body.classList.remove('done');$('ready').classList.remove('on');hint.style.opacity=1});
 addEventListener('resize',layout);
