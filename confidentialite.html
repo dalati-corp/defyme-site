@@ -137,7 +137,7 @@ a{color:#0a58ca}.back{display:inline-block;margin-bottom:1em}
 <p><strong>Si vous montrez d'autres personnes</strong> dans vos médias, vous devez avoir leur accord. Toute personne qui se reconnaît peut demander le retrait via le signalement dans l'app ou à contact@defyme.app.</p>
 <p><strong>Vous pouvez vous opposer</strong> aux traitements fondés sur notre intérêt légitime en nous écrivant (RGPD art. 21). Nous cesserons le traitement concerné, sauf si nous démontrons des motifs légitimes et impérieux qui prévalent sur vos droits et intérêts, ou si le traitement est nécessaire à la constatation, à l'exercice ou à la défense de droits en justice.</p>
 <h2>3. Votes, classement Elo, visibilité et modération</h2>
-<p><strong>Vos votes restent secrets.</strong> Les autres joueurs voient le résultat d'un duel, jamais qui a voté. Nous gardons le lien entre vous et votre vote pendant 180 jours après la fin du duel. Ce délai permet de détecter la triche, même organisée sur plusieurs mois. Ensuite, nous conservons les totaux et pouvons conserver des votes dissociés du compte, avec, au plus, la tranche d'âge et le pays du votant. Nous n'utilisons jamais vos votes pour deviner vos goûts ou votre vie privée, ni pour cibler de la publicité.</p>
+<p><strong>Vos votes restent secrets.</strong> Les autres joueurs voient le résultat d'un duel, jamais qui a voté. Nous conservons le lien entre votre compte et vos votes pour protéger l'intégrité des duels et détecter la triche. Nous n'utilisons jamais vos votes pour deviner vos goûts ou votre vie privée, ni pour cibler de la publicité.</p>
 <p><strong>Le classement Elo.</strong> Chaque championnat a son propre score. À chaque duel, le gagnant prend des points au perdant, et il en prend davantage s'il était moins bien classé. Vos 10 premiers duels font bouger votre score deux fois plus (coefficient 40, puis 20), pour vous placer vite à votre niveau. Ce score sert aussi à vous proposer des adversaires de niveau proche. Il mesure votre performance dans le jeu et n'a aucun effet en dehors de DefyMe. Les règles complètes sont dans les conditions d'utilisation.</p>
 <p><strong>Ce que les autres voient</strong> : votre profil public, vos médias publiés, votre pays, vos scores et votre palmarès public. Votre ville, votre date de naissance, votre email, vos visites de profils et vos votes restent privés.</p>
 <p><strong>Vos médias publiés sont accessibles par lien.</strong> Les photos, avatars et vidéos sont diffusés via des adresses web publiques. Toute personne qui obtient une de ces adresses peut voir le fichier et transmettre le lien, même sans compte DefyMe. Après un retrait, des copies peuvent encore être accessibles temporairement via les caches. Une personne qui a déjà consulté le média peut aussi en avoir gardé une copie.</p>
@@ -248,7 +248,7 @@ a{color:#0a58ca}.back{display:inline-block;margin-bottom:1em}
 <tbody>
 <tr>
 <td>Compte, profil, date de naissance, localité, préférences, relations</td>
-<td>Tant que le compte existe. Un compte sans connexion depuis 2 ans est supprimé, après un email d'avertissement envoyé 30 jours avant</td>
+<td>Tant que le compte existe</td>
 </tr>
 <tr>
 <td>Suppression du compte à votre demande</td>
@@ -276,11 +276,11 @@ a{color:#0a58ca}.back{display:inline-block;margin-bottom:1em}
 </tr>
 <tr>
 <td>Lien entre vous et vos votes</td>
-<td>180 jours après la fin du duel. Les données conservées ensuite sont décrites à la section 3.</td>
+<td>Tant que le compte existe, selon la règle générale ci-dessus.</td>
 </tr>
 <tr>
 <td>Signalements, sanctions, recours</td>
-<td>12 mois après la clôture du dossier, plus longtemps seulement si un recours est en cours</td>
+<td>Les dossiers de signalement sont conservés au moins 12 mois après leur clôture. Un nouvel événement ou un recours peut prolonger ce délai. Les contestations closes sont conservées 12 mois après leur résolution. Pour les suspensions, le délai de 12 mois court à partir de la levée de la mesure.</td>
 </tr>
 <tr>
 <td>Adresse IP et horaires de connexion et de publication</td>
@@ -291,16 +291,20 @@ a{color:#0a58ca}.back{display:inline-block;margin-bottom:1em}
 <td>12 mois</td>
 </tr>
 <tr>
-<td>Compteurs d'actions (anti-abus)</td>
-<td>90 jours</td>
+<td>Événements comptabilisés pour limiter les actions abusives et tentatives après un dépassement</td>
+<td>Supprimés par une tâche horaire une fois le seuil de 25 heures atteint.</td>
+</tr>
+<tr>
+<td>Épisodes de dépassement des limites d'action</td>
+<td>Supprimés par une tâche horaire une fois le seuil de 90 jours atteint.</td>
 </tr>
 <tr>
 <td>Visites de profils</td>
 <td>Seules les 12 dernières sont gardées</td>
 </tr>
 <tr>
-<td>Emails envoyés</td>
-<td>Adresse et contenu effacés 30 jours après l'envoi</td>
+<td>Données d'envoi des emails de service chez DefyMe</td>
+<td>Pour les envois terminés, l'adresse du destinataire et les données de préparation du message sont effacées après 30 jours à compter de la création de l'envoi. Certaines métadonnées d'envoi sont conservées.</td>
 </tr>
 <tr>
 <td>Motif de départ</td>
@@ -315,12 +319,12 @@ a{color:#0a58ca}.back{display:inline-block;margin-bottom:1em}
 <td>Fichier et liens supprimés après 7 jours</td>
 </tr>
 <tr>
-<td>Données techniques de traitement</td>
-<td>30 jours</td>
+<td>Traces techniques des demandes de modération</td>
+<td>30 jours. Les alertes techniques envoyées ou en échec définitif sont conservées 90 jours.</td>
 </tr>
 </tbody>
 </table>
-<p>Après ces durées, les données sont effacées ou rendues anonymes. Les sauvegardes de notre hébergeur sont écrasées au bout de 7 jours.</p>
+<p>Après ces durées, les données sont effacées ou rendues anonymes. Des données effacées de la base active peuvent subsister dans les sauvegardes de la base jusqu'à leur expiration.</p>
 <h2>9. Vos droits et comment les exercer</h2>
 <table>
 <thead>
