@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6BZ299NZZP.dalati.defyme"],
+        "components": [
+          { "/": "/m", "comment": "Média partagé : /m?c=DM-XXXXXX" },
+          { "/": "/p", "comment": "Profil partagé : /p?c=DP-XXXXXX" }
+        ]
+      }
+    ]
+  }
+}
