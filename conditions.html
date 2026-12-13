@@ -5,13 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conditions d'utilisation – DefyMe</title>
 <meta name="robots" content="index,follow">
-<style>
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:24px 18px 64px;line-height:1.6;color:#1a1a1a;background:#fff}
-h1{font-size:1.8rem;margin:.2em 0 .6em}h2{font-size:1.25rem;margin-top:2em;border-top:1px solid #e5e5e5;padding-top:1em}h3{font-size:1.05rem;margin-top:1.4em}
-a{color:#0a58ca}.back{display:inline-block;margin-bottom:1em}
-.box{background:#f5f7fa;border:1px solid #e1e5ea;border-radius:8px;padding:12px 16px}
-nav.toc ol{padding-left:1.2em}
-</style>
+<link rel="stylesheet" href="/pages-texte.css">
 </head>
 <body>
 <a class="back" href="/">← Retour à DefyMe</a>
@@ -76,7 +70,7 @@ nav.toc ol{padding-left:1.2em}
 <li><strong>Règles de chaque championnat</strong> : elles sont affichées dans l'application avant de publier (format, durée, ce qui est attendu, ce qui est interdit). Elles s'ajoutent à ces conditions et aux règles de la communauté.</li>
 <li><strong>Qui affronte qui</strong> : c'est notre serveur qui forme les duels, pas les joueurs. Il associe deux médias du même championnat, de deux joueurs différents et du même pays. Il privilégie les médias de niveau proche et répartit les duels équitablement entre les joueurs. Le même duel n'est pas rejoué deux fois, et deux mêmes joueurs ne se rencontrent pas deux fois en 24 heures, sauf revanche faute d'autre adversaire.</li>
 <li><strong>Qui vote</strong> : chaque joueur reçoit des duels de son pays, dans les championnats qu'il suit, plus un duel sur dix environ pour découvrir d'autres championnats. Il faut avoir l'âge de vote du championnat. On ne vote jamais pour soi-même, et on ne vote qu'une fois par duel. On peut passer un duel sans voter.</li>
-<li><strong>Fin d'un duel</strong> : un duel se termine à 5 votes ou au bout de 24 heures. Si un média est retiré pendant un duel, ce duel est annulé sans points.</li>
+<li><strong>Fin d'un duel</strong> : un duel se termine à 5 votes ou au bout de 24 heures. Si vous supprimez votre média pendant un duel, le duel cesse d’être proposé à de nouveaux votants. Les personnes auxquelles le duel a déjà été proposé peuvent encore voter dans le délai prévu. Le duel se termine avec les votes enregistrés. Ces votes peuvent modifier les scores selon le barème décrit à l’<a href="#classement">article 5</a>.</li>
 <li><strong>Votes secrets</strong> : les joueurs voient le résultat d'un duel, jamais qui a voté.</li>
 <li><strong>Fonctions sociales</strong> : vous pouvez suivre des joueurs, consulter leur profil et leur palmarès, et bloquer un joueur. DefyMe n'a pas de messagerie ni de commentaires.</li>
 <li><strong>Carte de profil</strong> : un tirage quotidien gratuit attribue une finition décorative à votre carte de profil. Elle n'a aucune valeur, ne s'achète pas, ne s'échange pas et ne donne aucun avantage dans les duels.</li>
@@ -89,9 +83,9 @@ nav.toc ol{padding-left:1.2em}
 <p>Comme DefyMe classe des contenus publiés par les joueurs, nous vous expliquons ses critères de classement (code de la consommation, art. L111-7).</p>
 <ul>
 <li><strong>Un score par championnat</strong>, appelé score Elo. Tout le monde démarre à 1000. Il n'y a pas de plancher.</li>
-<li><strong>À chaque duel</strong>, le résultat est la part des votes obtenus (par exemple 4 votes contre 1 donne 0,8). Ce résultat est comparé au résultat « attendu » vu l'écart de score entre les deux joueurs. Le gagnant prend des points au perdant, et il en prend davantage s'il était moins bien classé.</li>
+<li><strong>À chaque duel</strong>, le résultat est la part des votes obtenus (par exemple 4 votes contre 1 donne 0,8). Le score de chaque joueur monte si sa part des votes dépasse celle attendue d’après l’écart de score entre les deux joueurs, et baisse si elle est inférieure. La variation est arrondie au point entier.</li>
 <li><strong>Vitesse d'ajustement</strong> : pendant vos 10 premiers duels dans un championnat, votre score bouge deux fois plus (coefficient 40, puis 20). C'est aussi le cas pendant 10 duels si vous revenez après 3 mois sans duel dans ce championnat.</li>
-<li><strong>Duels incomplets</strong> : un duel sans vote au bout de 24 heures n'a aucun effet. S'il a reçu moins de 5 votes, chaque vote manquant compte comme un demi-vote pour chacun, et en dessous de 3 votes l'effet est divisé par deux.</li>
+<li><strong>Barème de fin de délai des duels</strong> : si aucun vote n’a été enregistré, les scores ne changent pas. Sinon, pour calculer les scores, chaque vote manquant compte comme un demi-vote pour chacun. Lorsque le duel a reçu moins de 3 votes, le coefficient de variation est divisé par deux.</li>
 <li><strong>Règles figées par duel</strong> : un duel est toujours calculé avec le barème en vigueur au moment où il a été créé. Un changement de barème ne modifie pas les duels passés.</li>
 <li><strong>Classements</strong> : les classements sont établis à partir de ces scores, par championnat et par zone (pays, région, localité).</li>
 </ul>
