@@ -74,14 +74,6 @@ p {
   outline-offset: 3px;
 }
 
-.stores {
-  padding: .9rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  font-size: .95rem;
-}
-
 footer {
   display: flex;
   flex-wrap: wrap;
